@@ -3,6 +3,8 @@ from boy import Boy
 from grass import Grass
 import game_world
 
+running = True
+
 def handle_events():
     global running
 
@@ -18,6 +20,9 @@ def handle_events():
 
 def init():
     global boy
+    global running
+
+    running = True
 
     grass = Grass()
     game_world.add_object(grass, 0)
@@ -38,16 +43,3 @@ def draw():
 
 def finish():
     pass
-
-
-running = True
-
-open_canvas()
-init()
-while running:
-    handle_events()
-    update()
-    draw()
-    delay(0.01)
-finish()
-close_canvas()
