@@ -15,7 +15,8 @@ def handle_events():
         else:
             boy.handle_event(event)
 
-def reset_world():
+
+def init():
     global boy
 
     grass = Grass()
@@ -25,22 +26,28 @@ def reset_world():
     game_world.add_object(boy, 1)
 
 
-def update_world():
+def update():
     game_world.update()
 
 
-def render_world():
+def draw():
     clear_canvas()
     game_world.render()
     update_canvas()
 
+
+def finish():
+    pass
+
+
 running = True
 
 open_canvas()
-reset_world()
+init()
 while running:
     handle_events()
-    update_world()
-    render_world()
+    update()
+    draw()
     delay(0.01)
+finish()
 close_canvas()
